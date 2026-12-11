@@ -16,7 +16,6 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import org.eclipse.core.commands.Command;
-import org.eclipse.core.commands.ParameterType;
 import org.eclipse.core.commands.common.NotDefinedException;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
@@ -302,12 +301,6 @@ public final class PaletteIndexService {
         }
         for (var p : params) {
             if (!p.isOptional()) {
-                ParameterType ignored = null;
-                try {
-                    ignored = p.getParameterType();
-                } catch (NotDefinedException e) {
-                    // ignore
-                }
                 return true;
             }
         }

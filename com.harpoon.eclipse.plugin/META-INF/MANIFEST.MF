@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Eclipse Harpoon
+Bundle-SymbolicName: com.harpoon.eclipse.plugin;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Activator: com.harpoon.eclipse.Activator
+Bundle-Vendor: Eclipse Harpoon Contributors
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.ui.ide,
+ org.eclipse.ui.workbench.texteditor,
+ org.eclipse.jface.text,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.equinox.preferences
+Import-Package: org.osgi.service.prefs
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Automatic-Module-Name: com.harpoon.eclipse.plugin
+Bundle-ActivationPolicy: lazy
+Export-Package: com.harpoon.eclipse

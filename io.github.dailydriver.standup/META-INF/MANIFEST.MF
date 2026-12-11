@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Daily-Driver Standup Recap
+Bundle-SymbolicName: io.github.dailydriver.standup;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Activator: io.github.dailydriver.standup.Activator
+Bundle-Vendor: Eclipse Cockpit Contributors
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.debug.core,
+ org.eclipse.jdt.junit,
+ org.eclipse.jdt.junit.core
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Automatic-Module-Name: io.github.dailydriver.standup
+Bundle-ActivationPolicy: lazy
+Export-Package: io.github.dailydriver.standup

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!-- Commands & Category -->
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="com.harpoon.eclipse.category"
+            name="Eclipse Harpoon"
+            description="Keyboard-first file pinning and slot navigation commands">
+      </category>
+
+      <command
+            id="com.harpoon.eclipse.commands.pinFile"
+            categoryId="com.harpoon.eclipse.category"
+            name="Pin Current File to Harpoon"
+            description="Pin the currently active editor file to the next available or specified Harpoon slot (1-5)">
+         <commandParameter
+               id="com.harpoon.eclipse.params.slot"
+               name="Slot (1-5)"
+               optional="true">
+         </commandParameter>
+      </command>
+
+      <command
+            id="com.harpoon.eclipse.commands.jumpToSlot"
+            categoryId="com.harpoon.eclipse.category"
+            name="Jump to Harpoon Slot"
+            description="Open and focus the file pinned to the specified Harpoon slot (1-5)">
+         <commandParameter
+               id="com.harpoon.eclipse.params.slot"
+               name="Slot (1-5)"
+               optional="false">
+         </commandParameter>
+      </command>
+
+      <command
+            id="com.harpoon.eclipse.commands.togglePopup"
+            categoryId="com.harpoon.eclipse.category"
+            name="Toggle Harpoon Quick Menu"
+            description="Toggle the Eclipse Harpoon quick-menu popup">
+      </command>
+
+      <command
+            id="com.harpoon.eclipse.commands.unpinFile"
+            categoryId="com.harpoon.eclipse.category"
+            name="Unpin Current File from Harpoon"
+            description="Remove the currently active editor file from Harpoon slots">
+      </command>
+
+      <command
+            id="com.harpoon.eclipse.commands.clearAll"
+            categoryId="com.harpoon.eclipse.category"
+            name="Clear All Harpoon Slots"
+            description="Remove all pinned files from Eclipse Harpoon">
+      </command>
+   </extension>
+
+   <!-- Handlers -->
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="com.harpoon.eclipse.commands.pinFile"
+            class="com.harpoon.eclipse.PinFileHandler">
+      </handler>
+      <handler
+            commandId="com.harpoon.eclipse.commands.unpinFile"
+            class="com.harpoon.eclipse.PinFileHandler">
+      </handler>
+      <handler
+            commandId="com.harpoon.eclipse.commands.clearAll"
+            class="com.harpoon.eclipse.PinFileHandler">
+      </handler>
+      <handler
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            class="com.harpoon.eclipse.JumpToSlotHandler">
+      </handler>
+      <handler
+            commandId="com.harpoon.eclipse.commands.togglePopup"
+            class="com.harpoon.eclipse.TogglePopupHandler">
+      </handler>
+   </extension>
+
+   <!-- Key Bindings (M3 = Alt on Windows/Linux, Option on macOS) -->
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.harpoon.eclipse.commands.pinFile"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+A">
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.togglePopup"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+E">
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+1">
+         <parameter
+               id="com.harpoon.eclipse.params.slot"
+               value="1">
+         </parameter>
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+2">
+         <parameter
+               id="com.harpoon.eclipse.params.slot"
+               value="2">
+         </parameter>
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+3">
+         <parameter
+               id="com.harpoon.eclipse.params.slot"
+               value="3">
+         </parameter>
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+4">
+         <parameter
+               id="com.harpoon.eclipse.params.slot"
+               value="4">
+         </parameter>
+      </key>
+      <key
+            commandId="com.harpoon.eclipse.commands.jumpToSlot"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+5">
+         <parameter
+               id="com.harpoon.eclipse.params.slot"
+               value="5">
+         </parameter>
+      </key>
+   </extension>
+
+   <!-- Status Bar Contribution & Navigate Menu -->
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="toolbar:org.eclipse.ui.trim.status">
+         <toolbar
+               id="com.harpoon.eclipse.status.toolbar"
+               label="Eclipse Harpoon">
+            <control
+                  class="com.harpoon.eclipse.HarpoonStatusContribution"
+                  id="com.harpoon.eclipse.statusContribution">
+            </control>
+         </toolbar>
+      </menuContribution>
+
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:navigate?after=additions">
+         <menu
+               id="com.harpoon.eclipse.navigate.menu"
+               label="Harpoon">
+            <command
+                  commandId="com.harpoon.eclipse.commands.togglePopup"
+                  label="Quick Menu..."
+                  style="push">
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.pinFile"
+                  label="Pin Current File"
+                  style="push">
+            </command>
+            <separator
+                  name="com.harpoon.eclipse.navigate.sep1"
+                  visible="true">
+            </separator>
+            <command
+                  commandId="com.harpoon.eclipse.commands.jumpToSlot"
+                  label="Jump to Slot 1"
+                  style="push">
+               <parameter
+                     name="com.harpoon.eclipse.params.slot"
+                     value="1">
+               </parameter>
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.jumpToSlot"
+                  label="Jump to Slot 2"
+                  style="push">
+               <parameter
+                     name="com.harpoon.eclipse.params.slot"
+                     value="2">
+               </parameter>
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.jumpToSlot"
+                  label="Jump to Slot 3"
+                  style="push">
+               <parameter
+                     name="com.harpoon.eclipse.params.slot"
+                     value="3">
+               </parameter>
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.jumpToSlot"
+                  label="Jump to Slot 4"
+                  style="push">
+               <parameter
+                     name="com.harpoon.eclipse.params.slot"
+                     value="4">
+               </parameter>
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.jumpToSlot"
+                  label="Jump to Slot 5"
+                  style="push">
+               <parameter
+                     name="com.harpoon.eclipse.params.slot"
+                     value="5">
+               </parameter>
+            </command>
+            <separator
+                  name="com.harpoon.eclipse.navigate.sep2"
+                  visible="true">
+            </separator>
+            <command
+                  commandId="com.harpoon.eclipse.commands.unpinFile"
+                  label="Unpin Current File"
+                  style="push">
+            </command>
+            <command
+                  commandId="com.harpoon.eclipse.commands.clearAll"
+                  label="Clear All Slots"
+                  style="push">
+            </command>
+         </menu>
+      </menuContribution>
+   </extension>
+
+</plugin>

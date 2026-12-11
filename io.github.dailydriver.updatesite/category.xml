@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="io.github.dailydriver.feature" version="1.0.0.qualifier">
+      <category name="io.github.dailydriver.category.suite"/>
+   </feature>
+
+   <bundle id="com.harpoon.eclipse.plugin" version="0.0.0">
+      <category name="io.github.dailydriver.category.individual"/>
+   </bundle>
+   <bundle id="io.github.dailydriver.breakpoints" version="0.0.0">
+      <category name="io.github.dailydriver.category.individual"/>
+   </bundle>
+   <bundle id="io.github.dailydriver.standup" version="0.0.0">
+      <category name="io.github.dailydriver.category.individual"/>
+   </bundle>
+   <bundle id="io.github.dailydriver.consoleteleport" version="0.0.0">
+      <category name="io.github.dailydriver.category.individual"/>
+   </bundle>
+
+   <category-def name="io.github.dailydriver.category.suite" label="Eclipse Daily-Driver Suite">
+      <description>
+         Complete Eclipse Cockpit suite: Eclipse Harpoon, Smart Breakpoint Presets &amp; Mute-Until-Here, Local Daily Standup Recap, and Console Error-to-Code Teleport.
+      </description>
+   </category-def>
+
+   <category-def name="io.github.dailydriver.category.individual" label="Individual Suite Plugins">
+      <description>
+         Install individual Eclipse Cockpit plugins separately.
+      </description>
+   </category-def>
+</site>

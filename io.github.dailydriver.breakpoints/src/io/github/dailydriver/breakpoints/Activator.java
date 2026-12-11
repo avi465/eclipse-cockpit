@@ -1,0 +1,116 @@
+package io.github.dailydriver.breakpoints;
+
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.jface.action.IStatusLineManager;
+import org.eclipse.jface.dialogs.MessageDialog;
+import org.eclipse.swt.widgets.Display;
+import org.eclipse.ui.IEditorPart;
+import org.eclipse.ui.IViewPart;
+import org.eclipse.ui.IWorkbenchPage;
+import org.eclipse.ui.IWorkbenchPart;
+import org.eclipse.ui.IWorkbenchWindow;
+import org.eclipse.ui.plugin.AbstractUIPlugin;
+import org.osgi.framework.BundleContext;
+
+/**
+ * Bundle activator for Daily-Driver Smart Breakpoints.
+ */
+public class Activator extends AbstractUIPlugin {
+
+    public static final String PLUGIN_ID = "io.github.dailydriver.breakpoints";
+    private static final int STATUS_CLEAR_DELAY_MS = 4000;
+
+    private static volatile Activator plugin;
+
+    @Override
+    public void start(BundleContext context) throws Exception {
+        super.start(context);
+        plugin = this;
+        BreakpointController.getInstance().initialize();
+    }
+
+    @Override
+    public void stop(BundleContext context) throws Exception {
+        try {
+            BreakpointController.getInstance().dispose();
+        } finally {
+            plugin = null;
+            super.stop(context);
+        }
+    }
+
+    public static Activator getDefault() {
+        return plugin;
+    }
+
+    public static void logWarning(String message, Throwable t) {
+        Activator instance = plugin;
+        if (instance != null) {
+            instance.getLog().log(new Status(IStatus.WARNING, PLUGIN_ID, message, t));
+        }
+    }
+
+    public static void logError(String message, Throwable t) {
+        Activator instance = plugin;
+        if (instance != null) {
+            instance.getLog().log(new Status(IStatus.ERROR, PLUGIN_ID, message, t));
+        }
+    }
+
+    public static void notifyUser(IWorkbenchWindow window, String message, boolean isError) {
+        if (window == null || message == null) {
+            return;
+        }
+        Display display = window.getShell() != null && !window.getShell().isDisposed()
+                ? window.getShell().getDisplay()
+                : Display.getDefault();
+        if (display == null || display.isDisposed()) {
+            return;
+        }
+        display.asyncExec(() -> {
+            if (window.getShell() == null || window.getShell().isDisposed()) {
+                return;
+            }
+            IStatusLineManager statusLine = resolveStatusLineManager(window);
+            if (statusLine != null) {
+                if (isError) {
+                    statusLine.setErrorMessage(message);
+                } else {
+                    statusLine.setErrorMessage(null);
+                    statusLine.setMessage(message);
+                }
+                display.timerExec(STATUS_CLEAR_DELAY_MS, () -> {
+                    if (window.getShell() == null || window.getShell().isDisposed()) {
+                        return;
+                    }
+                    IStatusLineManager current = resolveStatusLineManager(window);
+                    if (current != null) {
+                        if (isError) {
+                            current.setErrorMessage(null);
+                        } else {
+                            current.setMessage(null);
+                        }
+                    }
+                });
+            } else if (isError) {
+                MessageDialog.openInformation(window.getShell(), "Smart Breakpoints", message);
+            }
+        });
+    }
+
+    private static IStatusLineManager resolveStatusLineManager(IWorkbenchWindow window) {
+        IWorkbenchPage page = window.getActivePage();
+        if (page == null) {
+            return null;
+        }
+        IWorkbenchPart part = page.getActivePart();
+        if (part instanceof IEditorPart editorPart) {
+            return editorPart.getEditorSite().getActionBars().getStatusLineManager();
+        }
+        if (part instanceof IViewPart viewPart) {
+            return viewPart.getViewSite().getActionBars().getStatusLineManager();
+        }
+        return null;
+    }
+}

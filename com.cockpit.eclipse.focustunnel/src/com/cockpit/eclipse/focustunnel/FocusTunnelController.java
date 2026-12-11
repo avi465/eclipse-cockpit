@@ -285,8 +285,10 @@ public final class FocusTunnelController {
 
         restoreOriginalFolds(session);
 
-        if (session.viewer instanceof ITextViewerExtension2 ext2 && widget != null && !widget.isDisposed()) {
-            ext2.invalidateTextPresentation();
+        IDocument doc = session.viewer.getDocument();
+        if (session.viewer instanceof ITextViewerExtension2 ext2
+                && widget != null && !widget.isDisposed() && doc != null) {
+            ext2.invalidateTextPresentation(0, doc.getLength());
         }
         if (session.mutedColor != null && !session.mutedColor.isDisposed()) {
             session.mutedColor.dispose();
@@ -330,7 +332,7 @@ public final class FocusTunnelController {
 
         applyTemporaryFolds(session, doc, analysis.foldSpans());
         if (session.viewer instanceof ITextViewerExtension2 ext2) {
-            ext2.invalidateTextPresentation();
+            ext2.invalidateTextPresentation(0, doc.getLength());
         }
         notifyListeners();
     }

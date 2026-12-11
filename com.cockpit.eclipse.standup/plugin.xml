@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="com.cockpit.eclipse.standup.category"
+            name="Standup Recap"
+            description="Local activity breadcrumbs and daily standup summary commands">
+      </category>
+
+      <command
+            id="com.cockpit.eclipse.standup.openRecap"
+            categoryId="com.cockpit.eclipse.standup.category"
+            name="Open Daily Standup Recap"
+            description="Open the Breadcrumbs &amp; Session Story Standup Recap dialog">
+      </command>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="com.cockpit.eclipse.standup.openRecap"
+            class="com.cockpit.eclipse.standup.OpenStandupRecapHandler">
+      </handler>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.cockpit.eclipse.standup.openRecap"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+T">
+      </key>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="toolbar:org.eclipse.ui.trim.status">
+         <toolbar
+               id="com.cockpit.eclipse.standup.status.toolbar"
+               label="Standup Recap">
+            <control
+                  class="com.cockpit.eclipse.standup.StandupStatusContribution"
+                  id="com.cockpit.eclipse.standup.statusContribution">
+            </control>
+         </toolbar>
+      </menuContribution>
+
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:navigate?after=additions">
+         <command
+               commandId="com.cockpit.eclipse.standup.openRecap"
+               label="Daily Standup Recap..."
+               style="push">
+         </command>
+      </menuContribution>
+   </extension>
+
+</plugin>

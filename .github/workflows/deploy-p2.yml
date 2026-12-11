@@ -35,32 +35,35 @@ jobs:
 
       - name: Add Update Site landing page
         run: |
-          cat <<'EOF' > io.github.dailydriver.updatesite/target/repository/index.html
+          cat <<'EOF' > com.cockpit.eclipse.updatesite/target/repository/index.html
           <!DOCTYPE html>
           <html lang="en">
           <head>
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Eclipse Cockpit — Daily-Driver Power Suite P2 Update Site</title>
+            <title>Eclipse Cockpit — P2 Update Site</title>
             <style>
-              body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1f2937; }
+              body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1f2937; }
               code { background: #f3f4f6; padding: 0.2rem 0.4rem; border-radius: 4px; }
             </style>
           </head>
           <body>
-            <h1>Eclipse Cockpit &mdash; Daily-Driver Power Suite</h1>
-            <p>This URL hosts the Eclipse P2 update site containing:</p>
+            <h1>Eclipse Cockpit &mdash; P2 Update Site</h1>
+            <p>This URL hosts the Eclipse P2 update site containing 7 productivity, focus, and navigation plugins:</p>
             <ul>
               <li><strong>Eclipse Harpoon</strong> (<code>Alt+A</code>, <code>Alt+E</code>, <code>Alt+1..5</code>)</li>
-              <li><strong>Smart Breakpoint Presets &amp; Mute-Until-Here</strong> (<code>Alt+F9</code>, <code>Alt+B</code>)</li>
-              <li><strong>Breadcrumbs &amp; Session Story Standup Recap</strong> (<code>Alt+T</code>)</li>
-              <li><strong>Console/Terminal Error-to-Code Teleport &amp; Root-Cause Bar</strong> (<code>Alt+G</code>)</li>
+              <li><strong>Smart Breakpoints</strong> (<code>Alt+F9</code>, <code>Alt+B</code>)</li>
+              <li><strong>Standup Recap</strong> (<code>Alt+T</code>)</li>
+              <li><strong>Console Error Teleport</strong> (<code>Alt+G</code>)</li>
+              <li><strong>Focus Tunnel</strong> (<code>Alt+F</code>)</li>
+              <li><strong>Workspace Guard</strong> (<code>Alt+Shift+W</code>)</li>
+              <li><strong>Command Palette</strong> (<code>Ctrl+Shift+P</code> / <code>Alt+P</code>)</li>
             </ul>
             <h2>Install in Eclipse IDE</h2>
             <ol>
               <li>Open <strong>Help &rarr; Install New Software...</strong></li>
               <li>Click <strong>Add...</strong> and paste this page's URL as the <strong>Location</strong>.</li>
-              <li>Select <strong>Eclipse Daily-Driver Suite</strong> (or individual plugins) and complete the wizard.</li>
+              <li>Select <strong>Eclipse Focus &amp; Navigation Suite</strong> (or pick individual plugins) and finish the wizard.</li>
             </ol>
           </body>
           </html>
@@ -72,7 +75,7 @@ jobs:
       - name: Upload P2 repository artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: io.github.dailydriver.updatesite/target/repository
+          path: com.cockpit.eclipse.updatesite/target/repository
 
   deploy:
     name: Deploy P2 Update Site to GitHub Pages

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="com.cockpit.eclipse.commandpalette.category"
+            name="Command Palette"
+            description="Centered fuzzy action launcher commands">
+      </category>
+
+      <command
+            id="com.cockpit.eclipse.commandpalette.open"
+            categoryId="com.cockpit.eclipse.commandpalette.category"
+            name="Open Command Palette"
+            description="Open the centered fuzzy Command Palette launcher">
+      </command>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="com.cockpit.eclipse.commandpalette.open"
+            class="com.cockpit.eclipse.commandpalette.OpenCommandPaletteHandler">
+      </handler>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.cockpit.eclipse.commandpalette.open"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+P">
+      </key>
+      <key
+            commandId="com.cockpit.eclipse.commandpalette.open"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+P">
+      </key>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:navigate?after=additions">
+         <command
+               commandId="com.cockpit.eclipse.commandpalette.open"
+               label="Command Palette..."
+               style="push">
+         </command>
+      </menuContribution>
+   </extension>
+
+</plugin>

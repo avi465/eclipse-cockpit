@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.github.dailydriver</groupId>
-        <artifactId>io.github.dailydriver.parent</artifactId>
+        <groupId>com.cockpit.eclipse</groupId>
+        <artifactId>com.cockpit.eclipse.parent</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
@@ -15,5 +15,5 @@
     <artifactId>com.harpoon.eclipse.plugin</artifactId>
     <packaging>eclipse-plugin</packaging>
 
-    <name>Eclipse Harpoon Plugin</name>
+    <name>Eclipse Harpoon</name>
 </project>

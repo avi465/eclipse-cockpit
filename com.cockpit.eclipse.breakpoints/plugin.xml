@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="com.cockpit.eclipse.breakpoints.category"
+            name="Smart Breakpoints"
+            description="Smart Breakpoint Presets and Mute-Until-Here commands">
+      </category>
+
+      <command
+            id="com.cockpit.eclipse.breakpoints.muteUntilHere"
+            categoryId="com.cockpit.eclipse.breakpoints.category"
+            name="Mute-Until-Here (Run to Cursor)"
+            description="Temporarily mute all existing breakpoints and set a one-shot cursor breakpoint">
+      </command>
+
+      <command
+            id="com.cockpit.eclipse.breakpoints.toggleProfilePopup"
+            categoryId="com.cockpit.eclipse.breakpoints.category"
+            name="Breakpoint Profiles Quick Switcher"
+            description="Open the Breakpoint Profiles quick switcher popup">
+      </command>
+
+      <command
+            id="com.cockpit.eclipse.breakpoints.saveProfile"
+            categoryId="com.cockpit.eclipse.breakpoints.category"
+            name="Save Current Breakpoints as Profile..."
+            description="Save currently enabled breakpoints as a named profile">
+      </command>
+
+      <command
+            id="com.cockpit.eclipse.breakpoints.restoreAll"
+            categoryId="com.cockpit.eclipse.breakpoints.category"
+            name="Restore All Breakpoints"
+            description="Enable all workspace breakpoints">
+      </command>
+
+      <command
+            id="com.cockpit.eclipse.breakpoints.muteAll"
+            categoryId="com.cockpit.eclipse.breakpoints.category"
+            name="Mute All Breakpoints"
+            description="Disable all workspace breakpoints">
+      </command>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="com.cockpit.eclipse.breakpoints.muteUntilHere"
+            class="com.cockpit.eclipse.breakpoints.MuteUntilHereHandler">
+      </handler>
+      <handler
+            commandId="com.cockpit.eclipse.breakpoints.toggleProfilePopup"
+            class="com.cockpit.eclipse.breakpoints.BreakpointProfileHandler">
+      </handler>
+      <handler
+            commandId="com.cockpit.eclipse.breakpoints.saveProfile"
+            class="com.cockpit.eclipse.breakpoints.BreakpointProfileHandler">
+      </handler>
+      <handler
+            commandId="com.cockpit.eclipse.breakpoints.restoreAll"
+            class="com.cockpit.eclipse.breakpoints.BreakpointProfileHandler">
+      </handler>
+      <handler
+            commandId="com.cockpit.eclipse.breakpoints.muteAll"
+            class="com.cockpit.eclipse.breakpoints.BreakpointProfileHandler">
+      </handler>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.cockpit.eclipse.breakpoints.muteUntilHere"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+F9">
+      </key>
+      <key
+            commandId="com.cockpit.eclipse.breakpoints.toggleProfilePopup"
+            contextId="org.eclipse.ui.contexts.window"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M3+B">
+      </key>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <!-- Pulldown toolbar button on the main workbench toolbar -->
+      <menuContribution
+            allPopups="false"
+            locationURI="toolbar:org.eclipse.ui.main.toolbar?after=additions">
+         <toolbar
+               id="com.cockpit.eclipse.breakpoints.toolbar"
+               label="Breakpoint Profiles">
+            <command
+                  commandId="com.cockpit.eclipse.breakpoints.toggleProfilePopup"
+                  icon="icons/bp-profiles.png"
+                  id="com.cockpit.eclipse.breakpoints.toolbar.dropdown"
+                  style="pulldown"
+                  tooltip="Breakpoint Profiles (Alt+B)">
+            </command>
+         </toolbar>
+      </menuContribution>
+
+      <!-- Dynamic dropdown menu entries -->
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:com.cockpit.eclipse.breakpoints.toolbar.dropdown">
+         <dynamic
+               class="com.cockpit.eclipse.breakpoints.BreakpointProfilesMenuContribution"
+               id="com.cockpit.eclipse.breakpoints.dynamicMenu">
+         </dynamic>
+      </menuContribution>
+
+      <!-- Also contribute inside Run menu -->
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:org.eclipse.ui.run?after=additions">
+         <menu
+               id="com.cockpit.eclipse.breakpoints.runMenu"
+               label="Smart Breakpoints">
+            <dynamic
+                  class="com.cockpit.eclipse.breakpoints.BreakpointProfilesMenuContribution"
+                  id="com.cockpit.eclipse.breakpoints.runDynamicMenu">
+            </dynamic>
+         </menu>
+      </menuContribution>
+   </extension>
+
+</plugin>

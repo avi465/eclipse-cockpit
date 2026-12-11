@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="com.cockpit.eclipse.feature" version="1.0.0.qualifier">
+      <category name="com.cockpit.eclipse.category.suite"/>
+   </feature>
+
+   <bundle id="com.harpoon.eclipse.plugin" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.breakpoints" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.standup" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.consoleteleport" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.focustunnel" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.workspaceguard" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+   <bundle id="com.cockpit.eclipse.commandpalette" version="0.0.0">
+      <category name="com.cockpit.eclipse.category.individual"/>
+   </bundle>
+
+   <category-def name="com.cockpit.eclipse.category.suite" label="Eclipse Focus &amp; Navigation Suite">
+      <description>
+         Complete Eclipse Cockpit suite combining Eclipse Harpoon, Smart Breakpoints, Standup Recap, Console Error Teleport, Focus Tunnel, Workspace Guard, and Command Palette.
+      </description>
+   </category-def>
+
+   <category-def name="com.cockpit.eclipse.category.individual" label="Individual Suite Plugins">
+      <description>
+         Install individual Eclipse Cockpit plugins separately.
+      </description>
+   </category-def>
+</site>

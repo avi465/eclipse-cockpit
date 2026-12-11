@@ -4,21 +4,24 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.dailydriver</groupId>
-    <artifactId>io.github.dailydriver.parent</artifactId>
+    <groupId>com.cockpit.eclipse</groupId>
+    <artifactId>com.cockpit.eclipse.parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>Eclipse Cockpit — Daily-Driver Power Suite Parent</name>
-    <description>Multi-module Eclipse IDE productivity suite combining Eclipse Harpoon, Smart Breakpoint Presets &amp; Mute-Until-Here, Local Daily Standup Recap, and Console Error-to-Code Teleport.</description>
+    <name>Eclipse Cockpit Parent</name>
+    <description>Unified Eclipse IDE productivity, focus, and navigation suite</description>
 
     <modules>
         <module>com.harpoon.eclipse.plugin</module>
-        <module>io.github.dailydriver.breakpoints</module>
-        <module>io.github.dailydriver.standup</module>
-        <module>io.github.dailydriver.consoleteleport</module>
-        <module>io.github.dailydriver.feature</module>
-        <module>io.github.dailydriver.updatesite</module>
+        <module>com.cockpit.eclipse.breakpoints</module>
+        <module>com.cockpit.eclipse.standup</module>
+        <module>com.cockpit.eclipse.consoleteleport</module>
+        <module>com.cockpit.eclipse.focustunnel</module>
+        <module>com.cockpit.eclipse.workspaceguard</module>
+        <module>com.cockpit.eclipse.commandpalette</module>
+        <module>com.cockpit.eclipse.feature</module>
+        <module>com.cockpit.eclipse.updatesite</module>
     </modules>
 
     <properties>

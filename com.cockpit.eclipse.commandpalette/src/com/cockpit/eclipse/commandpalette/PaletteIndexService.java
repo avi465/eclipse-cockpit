@@ -294,7 +294,7 @@ public final class PaletteIndexService {
         }
     }
 
-    private static boolean hasRequiredParameters(Command cmd) {
+    private static boolean hasRequiredParameters(Command cmd) throws NotDefinedException {
         var params = cmd.getParameters();
         if (params == null || params.length == 0) {
             return false;
